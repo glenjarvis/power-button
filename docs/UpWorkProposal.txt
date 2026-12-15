@@ -1,0 +1,46 @@
+TITLE
+Electron Developer (TypeScript) - Build a Small Desktop App for macOS and Windows
+
+DESCRIPTION
+I need an Electron developer to build a small, single-window desktop app. The UI is simple. The real work is a clean, well-structured foundation that we will extend later.
+
+WHAT THE APP DOES (VERSION 1)
+- A status panel at the top showing the current host status, such as "Status: Stopped".
+- Three buttons: Start, Stop, Status.
+- A footer showing the public IP address.
+- Pressing a button updates the status panel.
+- All behavior is mocked in version 1. State lives in the main process and the IP is a hardcoded placeholder. There are no network calls yet.
+- Every mock is tagged with a "// MOCK:" comment so it is easy to find and replace.
+
+TECHNICAL REQUIREMENTS
+- Electron with TypeScript and plain HTML/CSS (no UI framework).
+- Electron Forge using the vite-typescript template.
+- Security best practices: contextIsolation true and nodeIntegration false.
+- The renderer talks to the main process only through a typed API in the preload script, using contextBridge, ipcMain.handle, and ipcRenderer.invoke.
+- Channels: host:start, host:stop, host:status, host:public-ip.
+- Few files: main, preload, and renderer (HTML, TS, CSS).
+- Installers for macOS (Apple Silicon) and Windows x64.
+
+CODE QUALITY
+- Small, readable code.
+- Comments wherever Electron concepts are non-obvious (main vs preload vs renderer). I am new to Electron and want to learn from the code.
+- No extra features beyond this scope.
+
+PLANNED NEXT PHASE (NOT INCLUDED NOW)
+- Replace the mock state with real host control.
+- Fetch the public IP from https://checkip.amazonaws.com in the main process.
+
+DELIVERABLES
+- Source code in a Git repository.
+- Working "npm start" and "npm run make".
+- A short README on the architecture and how to replace the mocks.
+
+IDEAL CANDIDATE
+- Proven Electron and TypeScript experience, with examples you can share.
+- Comfortable building on both macOS and Windows.
+- Clear communicator who can explain code to a beginner.
+
+TO APPLY, PLEASE INCLUDE
+1. A link to an Electron app you have built.
+2. Your estimated timeline and fixed price.
+3. One sentence on how you would structure main vs preload vs renderer.
